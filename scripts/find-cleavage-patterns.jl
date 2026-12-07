@@ -381,10 +381,10 @@ function align_seq(seq1::String,
     # TODO: add types when it will be used in the future.
     if do_emboss
         # Use get(o, i-1)
-        emboss_alignment = emboss_scoremodel.align(string(seq1), string(seq2))
-        # HACK: not sure if the longer than 60 bp sequences would work here.
-        emboss_seq = filter(!isempty, split(string(get(emboss_alignment, 0).__str__()), [ '\n', ' ']))[3]
-        emboss_ref_seq = filter(!isempty, split(string(get(emboss_alignment, 0).__str__()), [ '\n', ' ']))[10]
+        emboss_alignment = emboss_scoremodel.align(string(seq1), string(seq2))        
+        best_emboss_alignment = get(emboss_alignment, 0)
+        emboss_seq = convert(String, get(best_emboss_alignment, 0))
+        emboss_ref_seq = convert(String, get(best_emboss_alignment, 1))
         emboss_score = floor(Int, emboss_alignment.score)
         # NOTE: debugging.
         if log_file != ""
@@ -907,7 +907,7 @@ function main()::Nothing
         emboss_scoremodel.mismatch = mismatch_penalty
         emboss_scoremodel.open_gap_score = gap_open_penalty # EMBOSS defaults: -10.0
         emboss_scoremodel.extend_gap_score = gap_extend_penalty # EMBOSS defaults: -0.5
-        emboss_scoremodel.end_insertion_score = 0
+        emboss_scoremodel.target_end_gap_score = 0
 
         reference::FASTX.FASTA.Reader =
             FASTX.FASTA.Reader(Base.open(reference_file, "r"),
