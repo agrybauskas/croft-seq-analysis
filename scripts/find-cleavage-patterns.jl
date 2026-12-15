@@ -274,7 +274,7 @@ function find_cleavage_regions(read_start_pos::Dict{String,Dict{Int64,Bool}},
             skip_left_pos::Bool = true
             skip_right_pos::Bool = true
 
-            pos::Int64 = collect(keys(read_start_pos_cp[refname]))[1]
+            pos::Int64 = first(keys(read_start_pos_cp[refname]))
 
             # Checks left boundaries.
             left_boundary::Int64, right_boundary::Int64 =
