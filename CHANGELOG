@@ -1,3 +1,7 @@
+croft-seq-analysis (unreleased)
+
+  * Optimised cleavage position search script.
+
 croft-seq-analysis (0.2.0)
 
   * Fixed EMBOSS Needleman-Wunch algorithm's implementation for finding cleavage
