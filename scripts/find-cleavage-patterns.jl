@@ -381,7 +381,7 @@ function align_seq(seq1::String,
     # TODO: add types when it will be used in the future.
     if do_emboss
         # Use get(o, i-1)
-        emboss_alignment = emboss_scoremodel.align(string(seq1), string(seq2))        
+        emboss_alignment = emboss_scoremodel.align(string(seq1), string(seq2))
         best_emboss_alignment = get(emboss_alignment, 0)
         emboss_seq = convert(String, get(best_emboss_alignment, 0))
         emboss_ref_seq = convert(String, get(best_emboss_alignment, 1))
