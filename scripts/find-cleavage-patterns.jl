@@ -907,7 +907,7 @@ function main()::Nothing
         emboss_scoremodel.mismatch = mismatch_penalty
         emboss_scoremodel.open_gap_score = gap_open_penalty # EMBOSS defaults: -10.0
         emboss_scoremodel.extend_gap_score = gap_extend_penalty # EMBOSS defaults: -0.5
-        emboss_scoremodel.target_end_gap_score = 0
+        emboss_scoremodel.end_insertion_score = 0
 
         reference::FASTX.FASTA.Reader =
             FASTX.FASTA.Reader(Base.open(reference_file, "r"),
