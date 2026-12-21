@@ -1,6 +1,7 @@
 croft-seq-analysis (unreleased)
 
   * Optimised cleavage position search script.
+  * Fixed EMBOSS long (>59 bp) target sequence search.
 
 croft-seq-analysis (0.2.0)
 
