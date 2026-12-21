@@ -15,7 +15,7 @@
   * PyCall
   * XAM
 * Python (v3.10.12) library:
-  * Biopython
+  * Biopython (1.88)
 
 ## Usage
 
